@@ -65,6 +65,12 @@ On Windows, open the AI panel in the app and press the connect button, or run `s
 
 When the CAD window is open, the agent works in that window. Its changes arrive as purple proposals, and you accept or reject them.
 
+## Glama listing
+
+[![hyperseven-cad MCP server](https://glama.ai/mcp/servers/dongyoun/hyperseven-cad-mcp/badges/score.svg)](https://glama.ai/mcp/servers/dongyoun/hyperseven-cad-mcp)
+
+You can read about this server and its score on [Glama](https://glama.ai/mcp/servers/dongyoun/hyperseven-cad-mcp). It cannot run there, because the server is inside the desktop app. Install the app to try it.
+
 ## Check the model without our app
 
 [examples/verify.py](examples/verify.py) opens the IFC files with IfcOpenShell, which is a separate open-source library:
