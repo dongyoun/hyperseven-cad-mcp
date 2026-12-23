@@ -28,7 +28,7 @@ echo "$(plutil -extract mac.$A.zip.sha256 raw latest.json)  cad.zip" | shasum -a
 ditto -x -k cad.zip /Applications
 ```
 
-Windows, about 70 MB. The installer goes into the user's own folder and needs no administrator rights:
+Windows, about 70 MB. The installer goes into the user's own folder and needs no administrator rights. We have run every macOS command in this guide, but not yet these Windows ones, so check each step:
 
 ```powershell
 $j = Invoke-RestMethod https://hypersevenlabs.com/latest-cad.json
