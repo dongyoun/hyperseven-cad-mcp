@@ -15,7 +15,7 @@ It took 3 minutes 14 seconds, including the time it spent looking at its own dra
 
 ![Ground floor plan with dimensions and room areas](examples/library/plan.png)
 
-The tool behind it is [HyperSeven CAD](https://hypersevenlabs.com/en/cad), a free architecture CAD and BIM app for macOS and Windows. The app has a command line and an MCP server inside.
+The tool behind it is [HyperSeven CAD](https://hypersevenlabs.com/en/cad?s=gh), a free architecture CAD and BIM app for macOS and Windows. The app has a command line and an MCP server inside.
 
 ## One house a day
 
@@ -26,14 +26,14 @@ Since 23 December 2026 an AI builds one small building a day here, shows what we
 Paste this into Claude Code, Codex or another agent that can run commands on your Mac or Windows computer:
 
 ```text
-Read https://raw.githubusercontent.com/dongyoun/hyperseven-cad-mcp/main/AGENTS.md
+Read https://hypersevenlabs.com/cad/agents.md
 and model a two-storey house, 10 by 8 metres, with a gable roof.
 Give me the IFC, the drawing set and a picture. Ask me before you install anything.
 ```
 
 ## Connect it as a tool
 
-Install the app first: https://hypersevenlabs.com/en/cad
+Install the app first: https://hypersevenlabs.com/en/cad?s=gh
 
 **Claude Code**, as a plugin with a skill (needs Node.js 18 or later):
 
