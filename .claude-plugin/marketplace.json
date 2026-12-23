@@ -1,0 +1,12 @@
+{
+  "name": "hyperseven",
+  "description": "Plugins for HyperSeven apps",
+  "owner": { "name": "HyperSeven Labs", "email": "hypersevenlabs@gmail.com" },
+  "plugins": [
+    {
+      "name": "hyperseven-cad",
+      "source": "./plugins/hyperseven-cad",
+      "description": "Build and edit architectural models with HyperSeven CAD: walls, doors, windows, stairs, roofs and rooms, saved as IFC, DWG or a PDF drawing set."
+    }
+  ]
+}

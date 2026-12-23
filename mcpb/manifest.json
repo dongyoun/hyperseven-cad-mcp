@@ -1,0 +1,21 @@
+{
+  "manifest_version": "0.3",
+  "name": "hyperseven-cad-mcp",
+  "display_name": "HyperSeven CAD",
+  "version": "0.1.0",
+  "description": "Connects to the MCP server inside the HyperSeven CAD app: BIM models, floor plans, IFC and DWG.",
+  "author": { "name": "HyperSeven Labs", "email": "hypersevenlabs@gmail.com", "url": "https://hypersevenlabs.com" },
+  "repository": { "type": "git", "url": "https://github.com/dongyoun/hyperseven-cad-mcp" },
+  "homepage": "https://hypersevenlabs.com/en/cad",
+  "support": "https://github.com/dongyoun/hyperseven-cad-mcp/issues",
+  "icon": "icon.png",
+  "license": "MIT",
+  "privacy_policies": ["https://hypersevenlabs.com/en/privacy"],
+  "server": {
+    "type": "node",
+    "entry_point": "server/launch.mjs",
+    "mcp_config": { "command": "node", "args": ["${__dirname}/server/launch.mjs"], "env": {} }
+  },
+  "tools_generated": true,
+  "compatibility": { "platforms": ["darwin", "win32"], "runtimes": { "node": ">=18.0.0" } }
+}

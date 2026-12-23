@@ -1,0 +1,29 @@
+[
+ {"op":"arch.level.create","name":"1F","z":0.0},
+ {"op":"arch.level.create","name":"2F","z":3.0},
+ {"op":"arch.level.create","name":"RF","z":6.0},
+
+ {"op":"arch.slab.create","outline":[[0,0],[10,0],[10,8],[0,8]],"level":"1F"},
+ {"op":"arch.walls.rect","min":[0,0],"max":[10,8],"level":"1F","height":3.0,"thickness":0.2},
+ {"op":"arch.wall.create","axis":[[6,0],[6,8]],"level":"1F","height":3.0,"thickness":0.15},
+ {"op":"arch.door.place","host":"$4.ids.0","offset":2.0,"width":1.0},
+ {"op":"arch.door.place","host":"$5","offset":3.0,"width":0.9},
+ {"op":"arch.window.place","host":"$4.ids.1","offset":3.0,"width":1.8,"sill":0.9},
+ {"op":"arch.window.place","host":"$4.ids.2","offset":6.0,"width":1.8,"sill":0.9},
+ {"op":"arch.stair.create","at":[1.0,2.0],"dir_deg":90,"rise":3.0,"width":1.0,"kind":"straight","level":"1F"},
+
+ {"op":"arch.slab.create","outline":[[0,0],[10,0],[10,8],[0,8]],"holes":[[[0.4,1.8],[1.6,1.8],[1.6,7.0],[0.4,7.0]]],"level":"2F"},
+ {"op":"arch.walls.rect","min":[0,0],"max":[10,8],"level":"2F","height":3.0,"thickness":0.2},
+ {"op":"arch.wall.create","axis":[[5,0],[5,8]],"level":"2F","height":3.0,"thickness":0.15},
+ {"op":"arch.door.place","host":"$13","offset":4.0,"width":0.9},
+ {"op":"arch.window.place","host":"$12.ids.0","offset":1.5,"width":1.8,"sill":0.9},
+ {"op":"arch.window.place","host":"$12.ids.1","offset":3.0,"width":1.8,"sill":0.9},
+
+ {"op":"arch.roof.create","outline":[[-0.5,-0.5],[10.5,-0.5],[10.5,8.5],[-0.5,8.5]],"kind":"gable","level":"RF"},
+ {"op":"arch.wall.attach","ids":["$12.ids.0","$12.ids.1","$12.ids.2","$12.ids.3","$13"],"roof":"$17"},
+
+ {"op":"arch.room.auto","level":"1F","at":[4,4],"name":"Living room"},
+ {"op":"arch.room.auto","level":"1F","at":[8,4],"name":"Kitchen"},
+ {"op":"arch.room.auto","level":"2F","at":[3,4],"name":"Bedroom 1"},
+ {"op":"arch.room.auto","level":"2F","at":[8,4],"name":"Bedroom 2"}
+]

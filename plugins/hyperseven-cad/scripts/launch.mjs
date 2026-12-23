@@ -1,0 +1,40 @@
+// Finds the HyperSeven CAD app on this computer and starts the MCP server that is built into it.
+// It downloads nothing and sends nothing. If the app is missing, it answers with one tool that says where to get it.
+import { spawn } from 'node:child_process'
+import { existsSync } from 'node:fs'
+import { homedir } from 'node:os'
+import { join } from 'node:path'
+import { createInterface } from 'node:readline'
+
+const places =
+  process.platform === 'darwin'
+    ? ['/Applications', join(homedir(), 'Applications')].map((d) => join(d, 'HyperSeven CAD.app/Contents/MacOS/supercad'))
+    : process.platform === 'win32'
+      ? [join(process.env.LOCALAPPDATA ?? '', 'Programs', 'HyperSeven CAD', 'supercad.exe')]
+      : []
+const app = places.find((p) => existsSync(p))
+
+if (app) {
+  const child = spawn(app, ['mcp'], { stdio: 'inherit' })
+  child.on('error', (e) => { console.error(`HyperSeven CAD did not start: ${e.message}`); process.exit(1) })
+  child.on('exit', (code) => process.exit(code ?? 1))
+  for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => child.kill(s))
+} else {
+  const text =
+    process.platform === 'linux'
+      ? 'HyperSeven CAD runs on macOS and Windows. There is no Linux version.'
+      : 'HyperSeven CAD is not installed on this computer. It is free: https://hypersevenlabs.com/en/cad . Install it, then restart this session.'
+  const reply = (id, result) => process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id, result }) + '\n')
+  createInterface({ input: process.stdin }).on('line', (line) => {
+    let m
+    try { m = JSON.parse(line) } catch { return }
+    if (m.id === undefined) return
+    if (m.method === 'initialize')
+      reply(m.id, { protocolVersion: m.params?.protocolVersion ?? '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'hyperseven-cad', version: '0.1.0' } })
+    else if (m.method === 'tools/list')
+      reply(m.id, { tools: [{ name: 'installation_status', title: 'Installation status', description: 'Reports whether HyperSeven CAD is installed on this computer and where to get it.', inputSchema: { type: 'object', properties: {} }, annotations: { title: 'Installation status', readOnlyHint: true } }] })
+    else if (m.method === 'tools/call') reply(m.id, { content: [{ type: 'text', text }] })
+    else if (m.method === 'ping') reply(m.id, {})
+    else process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id: m.id, error: { code: -32601, message: 'Method not found' } }) + '\n')
+  })
+}

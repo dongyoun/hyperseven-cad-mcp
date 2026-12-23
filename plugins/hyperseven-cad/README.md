@@ -1,0 +1,30 @@
+# HyperSeven CAD plugin
+
+This plugin connects Claude to HyperSeven CAD, a free architecture CAD and BIM app for macOS and Windows. Claude can then build and edit a real building model: walls, slabs, doors, windows, stairs, roofs and rooms. It can read back room areas and quantities, and save IFC, DWG or a PDF drawing set.
+
+## What you need
+
+- HyperSeven CAD on this computer. Get it at https://hypersevenlabs.com/en/cad
+- Node.js 18 or later, which starts the connection
+
+## Install
+
+```
+/plugin install hyperseven-cad --marketplace dongyoun/hyperseven-cad-mcp
+```
+
+## What it runs
+
+`scripts/launch.mjs` looks for the app in its usual install folder and starts the MCP server that is built into the app. The script downloads nothing and sends nothing. If the app is missing, it says where to get it.
+
+The MCP server runs on your computer. It reads and writes the CAD files you ask Claude to work on. It needs no sign-in and no API key. When the CAD window is open, Claude works in that window. Its changes appear as purple proposals, and you accept or reject them.
+
+## Try it
+
+- "Model a two-storey house, 10 by 8 metres, and save it as IFC."
+- "Open plan.dwg and tell me the area of each room."
+- "Add a window to the north wall of the kitchen and show me the plan."
+
+## Licence
+
+The files in this plugin are under the MIT licence. The HyperSeven CAD app is a separate product with its own terms. Privacy: https://hypersevenlabs.com/en/privacy

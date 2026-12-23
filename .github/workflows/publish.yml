@@ -1,0 +1,43 @@
+name: Publish
+
+# A version tag builds the MCPB bundle, attaches it to a GitHub release and lists it in the MCP registry.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Check that the versions match the tag
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          node -e '
+            const r = (f) => JSON.parse(require("fs").readFileSync(f, "utf8"))
+            const got = [r("server.json").version, r("mcpb/manifest.json").version, r("plugins/hyperseven-cad/.claude-plugin/plugin.json").version]
+            if (got.some((v) => v !== process.argv[1])) { console.error("version mismatch", got); process.exit(1) }
+            if (!r("server.json").packages[0].identifier.includes("/v" + process.argv[1] + "/")) { console.error("release URL does not match the tag"); process.exit(1) }
+          ' "$V"
+      - name: Build the bundle
+        run: ./pack.sh
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" hyperseven-cad-mcp.mcpb --title "$GITHUB_REF_NAME" --generate-notes
+      - name: Install mcp-publisher
+        run: |
+          curl -fsSL -o p.tar.gz https://github.com/modelcontextprotocol/registry/releases/download/v1.8.1/mcp-publisher_linux_amd64.tar.gz
+          echo "a06c9096dcb9727c13555b6be26c7effa707b01f06a4c561ba7a3635443cf2cc  p.tar.gz" | sha256sum -c -
+          tar xzf p.tar.gz mcp-publisher
+      - name: List in the MCP registry
+        run: |
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
