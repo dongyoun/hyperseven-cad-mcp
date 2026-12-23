@@ -31,6 +31,8 @@ and model a two-storey house, 10 by 8 metres, with a gable roof.
 Give me the IFC, the drawing set and a picture. Ask me before you install anything.
 ```
 
+If your agent gets a 403 from our site (Python's built-in `urllib` does), give it [AGENTS.md](AGENTS.md) or https://dongyoun.github.io/sejong/cad/agents.md instead. It is the same guide.
+
 ## Connect it as a tool
 
 Install the app first: https://hypersevenlabs.com/en/cad?s=gh
