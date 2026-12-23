@@ -1,6 +1,6 @@
 # 001 · A two-storey house for a family of four
 
-Brief: "a two-storey house for a family of four." 9.0 × 7.2 m, gable roof, garden to the south, street to the north.
+Brief: "a two-storey house for a family of four." 9.25 × 7.45 m outside, gable roof, garden to the south, street to the north.
 
 | First try | Fixed |
 |---|---|
@@ -28,5 +28,6 @@ Files: `house.sdz` (HyperSeven CAD), `house.ifc` (IFC4), `drawings.pdf`, `house.
 
 ## Still open
 
+- The ground slab stops at the middle of the outside walls, so the walls overhang it by 12.5 cm. It sits 2 cm above the lawn, and the deck floats 12 cm above it.
 - The drawing titles are in Korean.
 - Upper walls are attached to the roof. In the IFC their doors and windows have geometry but no link to the wall.
