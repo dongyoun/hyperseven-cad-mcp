@@ -1,0 +1,11 @@
+name: Pick the next house
+description: One sentence about who lives there. The AI builds one a day.
+title: "House for "
+body:
+  - type: input
+    id: who
+    attributes:
+      label: Who lives there?
+      placeholder: A grandmother and three cats, on one floor
+    validations:
+      required: true
