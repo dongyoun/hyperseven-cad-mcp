@@ -64,30 +64,28 @@ CAD="/Applications/HyperSeven CAD.app/Contents/MacOS/supercad"
 
 Look at the result before you say the work is done:
 
+- Drawing titles, sheet names and the title block come out in English or Korean. Set `SUPERCAD_LANG=en` or `SUPERCAD_LANG=ko` to choose. Without it the app follows the language settings of the computer.
 - `house.png` needs a graphics device. Some agent sandboxes block it, and `render` then reports that it found no adapter. Ask for permission to run that one command outside the sandbox, or look at the drawings instead.
 - The drawing set never needs a graphics device. On macOS, `sips -s format png house-drawings.pdf --out page1.png` turns its first page into a picture. `"$CAD" draw house.sdz -o elevation.svg --kind elevation` writes SVG files.
-- `checks` in the output of `run` lists problems such as an opening outside its wall. An empty list is not proof that the design is right. Compare the stair length with the hole in the slab above it, and the door swings with the stairs. A straight stair is about `rise / 0.18 × 0.28` metres long. A `"kind":"u"` stair turns left on the way up.
+- `checks` in the output of `run` lists problems such as an opening outside its wall. An empty list is not proof that the design is right. `stair_blocked` means the slab above has no hole for the stair, or a hole that is too small. It does not cover round stairs or stairs under a sloped roof. Compare the door swings with the stairs yourself. A straight stair is about `rise / 0.18 × 0.28` metres long. A `"kind":"u"` stair turns left on the way up.
 - Pieces from `library.place` sit with their front left corner at `at`, back to the north. `rotation_deg` 90 turns the back to the west. Treating `at` as the centre puts beds through walls.
 - To count things that run into each other, use [clash.py](https://github.com/dongyoun/hyperseven-cad-mcp/blob/main/houses/clash.py) on the IFC file.
 
 ## Find other commands
 
-There are over 300 ops. Common prefixes are `arch.` (walls, stairs, curtain walls, railings, ceilings), `draft.` (2D drawing), `geom.` (solids and surfaces), `element.` (move, copy, set, delete) and `struct.`. This prints the parameters for one prefix:
+There are over 300 ops. Common prefixes are `arch.` (walls, stairs, curtain walls, railings, ceilings), `draft.` (2D drawing), `geom.` (solids and surfaces), `element.` (move, copy, set, delete) and `struct.`. This prints the parameters for one name or prefix. Without a name, `ops` lists all names. It needs version 1.8.0 or later:
 
 ```bash
 CAD="/Applications/HyperSeven CAD.app/Contents/MacOS/supercad"
-printf '%s\n' \
- '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"agent","version":"1"}}}' \
- '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
- '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"supercad_ops_help","arguments":{"prefix":"arch.railing"}}}' \
- | "$CAD" mcp | tail -1
+"$CAD" ops arch.railing
 ```
 
-Some descriptions and messages are in Korean. The op names, parameter names and error codes are in English.
+The descriptions in this list and the messages in `checks` are in Korean. The op names, parameter names and codes are in English.
 
 ## Limits to tell the person
 
 - DWG export writes 3D elements as meshes. BIM meaning is kept in IFC and SDZ, not in DWG.
-- A wall attached to a pitched roof is written to IFC as a mesh, and its doors and windows are not linked to it as openings (version 1.7.3). Walls that are not attached keep the link.
+- A wall attached to a pitched roof is written to IFC as a mesh. Its doors and windows stay linked to it (since version 1.8.0).
+- Results for structure, U-values, sunlight and building services are reference values for design. They do not replace a check by a licensed engineer.
 - RVT and RFA files can be opened but not saved.
 - Checks report facts about the model. They are not a building code approval.

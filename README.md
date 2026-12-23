@@ -6,7 +6,7 @@ An AI coding agent (Codex, in a new session) built this library. All it had was 
 
 > Design a small two-storey village library, about 18 m by 12 m. Ground floor: entrance hall, reading room, children room, toilet. Upper floor: study room, meeting room, staff office.
 
-It took 3 minutes 14 seconds, including the time it spent looking at its own drawings. It found that the stair ran past the hole in the floor above and fixed it. Nobody edited the model. We only rendered the picture above from it, because the agent's sandbox had no graphics device.
+It took 3 minutes 14 seconds, including the time it spent looking at its own drawings. It found that the stair ran past the hole in the floor above and fixed it. Nobody edited the model. We only rendered the picture above from it, because the agent's sandbox had no graphics device. On 24 December 2026 we made the files below again from the same `library.json` with version 1.8.0, which links all 50 doors and windows to their walls. Version 1.7.3 linked 25 of them.
 
 - [library.json](examples/library/library.json): the input the agent wrote
 - [library.ifc](examples/library/library.ifc): the BIM model, with 8 rooms and their areas
@@ -88,11 +88,10 @@ cd examples && uv run --with ifcopenshell python verify.py library/library.ifc h
 - **There is no Linux build**, so cloud agents that run on Linux cannot use it yet.
 - **The Windows steps in the guide are not tested by us on a clean computer yet.** Please open an issue if one fails.
 
-Known problems in version 1.7.3:
+Known problems in version 1.8.0:
 
-- A wall that is attached to a pitched roof is written to IFC as a mesh. Its doors and windows are in the file, but they are not linked to the wall as openings.
-- The built-in checks do not notice a stair that runs past the hole in the slab above it.
-- Drawing titles and some tool descriptions are in Korean.
+- The built-in stair check does not cover round stairs or stairs under a sloped roof.
+- The op descriptions and the messages in `checks` are in Korean. Drawings come out in English with `SUPERCAD_LANG=en`.
 - `render` needs a graphics device, which some agent sandboxes block. Drawings do not need one.
 - DWG export writes 3D elements as meshes. Use IFC when the BIM meaning matters.
 
