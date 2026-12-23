@@ -17,6 +17,10 @@ It took 3 minutes 14 seconds, including the time it spent looking at its own dra
 
 The tool behind it is [HyperSeven CAD](https://hypersevenlabs.com/en/cad), a free architecture CAD and BIM app for macOS and Windows. The app has a command line and an MCP server inside.
 
+## One house a day
+
+Since 23 December 2026 an AI builds one small building a day here, shows what went wrong, and fixes it. [House 001](houses/001) had 25 places where one thing ran through another, among them a bed hanging outside the wall. It now has none. All houses: [houses/](houses).
+
 ## Give it to your agent
 
 Paste this into Claude Code, Codex or another agent that can run commands on your Mac or Windows computer:
