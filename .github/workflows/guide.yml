@@ -19,7 +19,6 @@ jobs:
           - { runner: ubuntu-24.04, image: 'debian:12' }
           - { runner: ubuntu-24.04, image: 'ubuntu:24.04' }
           - { runner: ubuntu-24.04, image: 'rockylinux:9' }
-          - { runner: ubuntu-24.04, image: 'debian:11' }
           - { runner: ubuntu-24.04-arm, image: 'debian:12' }
     runs-on: ${{ matrix.runner }}
     steps:

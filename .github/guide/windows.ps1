@@ -20,7 +20,7 @@ $PSNativeCommandUseErrorActionPreference = $false
 & $cad rendr house.sdz; "exit $LASTEXITCODE"; if ($LASTEXITCODE -ne 2) { throw 'expected exit code 2' }
 $PSNativeCommandUseErrorActionPreference = $true
 '=== Plugin launcher'
-python "$root/.github/guide/mcp.py" - node "$root/plugins/hyperseven-cad/scripts/launch.mjs"
+python "$root/.github/guide/mcp.py" node "$root/plugins/hyperseven-cad/scripts/launch.mjs"
 Copy-Item house.ifc, house-drawings.pdf "$root/out"
 if (Test-Path house.png) { Copy-Item house.png "$root/out" }
 'ALL PASSED'

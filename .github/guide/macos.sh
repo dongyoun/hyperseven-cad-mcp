@@ -10,6 +10,6 @@ codesign --verify --deep --strict "/Applications/HyperSeven CAD.app" && spctl -a
 echo "=== Build, as written"; bash -e build.sh
 echo "=== Look up a command, as written"; bash -e ops.sh | tee ops.txt | head -c 700
 ! grep -q '[가-힣]' ops.txt
-echo "=== Plugin launcher"; python3 "$R/.github/guide/mcp.py" - node "$R/plugins/hyperseven-cad/scripts/launch.mjs"
+echo "=== Plugin launcher"; python3 "$R/.github/guide/mcp.py" node "$R/plugins/hyperseven-cad/scripts/launch.mjs"
 cp house.png house.ifc house-drawings.pdf "$OUT/"
 echo "ALL PASSED"

@@ -1,7 +1,9 @@
 """Talks to an MCP server over stdio: initialize, list the tools, build one wall, save an IFC file."""
 import json, subprocess, sys
 
-p = subprocess.Popen(sys.argv[2:], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, encoding='utf-8')
+sys.stdout.reconfigure(encoding='utf-8')
+
+p = subprocess.Popen(sys.argv[1:], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, encoding='utf-8')
 n = 0
 
 def call(method, params):

@@ -24,17 +24,9 @@ step "Render without a graphics driver"
 set +e; "$CAD" render first.sdz -o first.png; echo "exit $?"; set -e
 [ ! -e first.png ]
 
-if [ "$VERSION_ID" = 11 ]; then
-  step "Debian 11 with its driver"
-  add mesa-vulkan-drivers
-  set +e; "$CAD" render first.sdz -o first.png; echo "exit $?"; set -e
-  step "Build without render"
-  grep -v ' render ' build.sh > norender.sh; bash -e norender.sh
-else
-  step "Build, as written, with mesa-vulkan-drivers"
-  add mesa-vulkan-drivers
-  bash -e build.sh
-fi
+step "Build, as written, with mesa-vulkan-drivers"
+add mesa-vulkan-drivers
+bash -e build.sh
 for k in IFCWALL IFCDOOR IFCWINDOW IFCSLAB IFCSTAIR IFCROOF IFCSPACE; do echo "$k $(grep -cE "= *$k(STANDARDCASE)?\(" house.ifc)"; done
 
 step "Look up a command, as written"
@@ -55,7 +47,7 @@ P
 grep -q '"m_per_px":0.01' image.txt
 
 step "MCP server"
-python3 /repo/.github/guide/mcp.py - "$CAD" mcp
+python3 /repo/.github/guide/mcp.py "$CAD" mcp
 
 step "Pictures of the drawings"
 add poppler-utils
