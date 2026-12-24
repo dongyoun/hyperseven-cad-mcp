@@ -5,6 +5,7 @@ An AI builds one small building a day with HyperSeven CAD, publishes what went w
 | Day | House | First try | Now |
 |---|---|---|---|
 | [001](001) | Two-storey house for a family of four | 25 clashes | 0 |
+| [002](002) | A house read from one floor plan printed in 1921 | A bed through the wall, the wrong porch roof | 0 clashes, 10 doors and 9 windows as on the plan |
 
 A clash is one thing running through another: a bed through a wall, a stair through a floor. The count comes from [`clash.py`](clash.py), which uses IfcOpenShell and knows nothing about HyperSeven CAD.
 

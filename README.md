@@ -19,7 +19,9 @@ The tool behind it is [HyperSeven CAD](https://hypersevenlabs.com/en/cad?s=gh), 
 
 ## One house a day
 
-Since 23 December 2026 an AI builds one small building a day here, shows what went wrong, and fixes it. [House 001](houses/001) had 25 places where one thing ran through another, among them a bed hanging outside the wall. It now has none. All houses: [houses/](houses).
+Since 23 December 2026 an AI builds one small building a day here, shows what went wrong, and fixes it. [House 001](houses/001) had 25 places where one thing ran through another, among them a bed hanging outside the wall. It now has none. [House 002](houses/002) was read from one floor plan printed in 1921 and then compared with the picture of the real house. All houses: [houses/](houses).
+
+<img src="houses/002/img/1-1921-and-now.jpg" width="420" alt="Top: a house in a 1921 catalogue. Bottom: the model an AI built from its floor plan, seen from the same side">
 
 ## Give it to your agent
 
