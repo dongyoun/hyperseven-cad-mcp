@@ -31,6 +31,8 @@ and model a two-storey house, 10 by 8 metres, with a gable roof.
 Give me the IFC, the drawing set and a picture. Ask me before you install anything.
 ```
 
+Working in feet and inches? Say so in the request, for example "32 by 26 feet, dimensions in feet and inches". The drawings then show `32'-0"` and areas in ft².
+
 If your agent gets a 403 from our site (Python's built-in `urllib` does), give it [AGENTS.md](AGENTS.md) or https://dongyoun.github.io/sejong/cad/agents.md instead. It is the same guide.
 
 ## Connect it as a tool
@@ -102,6 +104,7 @@ Known problems in version 1.8.0:
 
 - The built-in stair check does not cover round stairs or stairs under a sloped roof.
 - The op descriptions and the messages in `checks` are in Korean. Drawings come out in English with `SUPERCAD_LANG=en`.
+- Drawing sheets are A4 to A0. US Letter, Tabloid and Arch sizes are not available yet.
 - `render` needs a graphics device, which some agent sandboxes block. Drawings do not need one.
 - DWG export writes 3D elements as meshes. Use IFC when the BIM meaning matters.
 
