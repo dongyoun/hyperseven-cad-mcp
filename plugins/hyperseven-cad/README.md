@@ -1,10 +1,10 @@
 # HyperSeven CAD plugin
 
-This plugin connects Claude to HyperSeven CAD, an architecture CAD and BIM app for macOS and Windows. Claude can then build and edit a real building model: walls, slabs, doors, windows, stairs, roofs and rooms. It can read back room areas and quantities, and save IFC, DWG or a PDF drawing set.
+This plugin connects Claude to HyperSeven CAD, an architecture CAD and BIM app for macOS and Windows, with a command line for Linux. Claude can then build and edit a real building model: walls, slabs, doors, windows, stairs, roofs and rooms. It can read back room areas and quantities, and save IFC, DWG or a PDF drawing set.
 
 ## What you need
 
-- HyperSeven CAD on this computer. Get it at https://hypersevenlabs.com/en/cad
+- HyperSeven CAD on this computer. Get it at https://hypersevenlabs.com/en/cad . On Linux, unpack it to `~/.local/opt/hyperseven-cad`, or set `HYPERSEVEN_CAD` to the path of the `supercad` file
 - Node.js 18 or later, which starts the connection
 
 ## Install
@@ -22,6 +22,7 @@ The MCP server runs on your computer. It reads and writes the CAD files you ask 
 ## Try it
 
 - "Model a two-storey house, 10 by 8 metres, and save it as IFC."
+- "Build the house in plan.png. The bottom wall is 11.6 m long."
 - "Open plan.dwg and tell me the area of each room."
 - "Add a window to the north wall of the kitchen and show me the plan."
 

@@ -49,6 +49,12 @@ grep -q '"m_per_px":0.01' image.txt
 step "MCP server"
 python3 /repo/.github/guide/mcp.py "$CAD" mcp
 
+if command -v apt-get >/dev/null; then
+  step "Plugin launcher"
+  add nodejs
+  python3 /repo/.github/guide/mcp.py node /repo/plugins/hyperseven-cad/scripts/launch.mjs
+fi
+
 step "Pictures of the drawings"
 add poppler-utils
 pdftoppm -png -r 80 house-drawings.pdf page

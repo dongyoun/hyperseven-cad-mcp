@@ -15,7 +15,7 @@ It took 3 minutes 14 seconds, including the time it spent looking at its own dra
 
 ![Ground floor plan with dimensions and room areas](examples/library/plan.png)
 
-The tool behind it is [HyperSeven CAD](https://hypersevenlabs.com/en/cad?s=gh), an architecture CAD and BIM app for macOS and Windows. The app has a command line and an MCP server inside.
+The tool behind it is [HyperSeven CAD](https://hypersevenlabs.com/en/cad?s=gh), an architecture CAD and BIM app for macOS and Windows. The app has a command line and an MCP server inside. For Linux there is a build with only those two, without a window (since version 1.8.1).
 
 ## One house a day
 
@@ -25,7 +25,7 @@ Since 23 December 2026 an AI builds one small building a day here, shows what we
 
 ## Give it to your agent
 
-Paste this into Claude Code, Codex or another agent that can run commands on your Mac or Windows computer:
+Paste this into Claude Code, Codex or another agent that can run commands on a Mac, Windows or Linux computer:
 
 ```text
 Read https://hypersevenlabs.com/cad/agents.md
@@ -33,13 +33,15 @@ and model a two-storey house, 10 by 8 metres, with a gable roof.
 Give me the IFC, the drawing set and a picture. Ask me before you install anything.
 ```
 
+Have a floor plan as a picture? Put it in the folder and name one length you know, such as a dimension written on the plan. From version 1.8.1 the app scales the whole picture from that one length.
+
 Working in feet and inches? Say so in the request, for example "32 by 26 feet, dimensions in feet and inches". The drawings then show `32'-0"` and areas in ft².
 
 If your agent gets a 403 from our site (Python's built-in `urllib` does), give it [AGENTS.md](AGENTS.md) or https://dongyoun.github.io/sejong/cad/agents.md instead. It is the same guide.
 
 ## Connect it as a tool
 
-Install the app first: https://hypersevenlabs.com/en/cad?s=gh
+Install the app first: https://hypersevenlabs.com/en/cad?s=gh . The Linux lines are in [section 1 of the guide](AGENTS.md#1-install).
 
 **Claude Code**, as a plugin with a skill (needs Node.js 18 or later):
 
@@ -73,7 +75,9 @@ codex mcp add hyperseven-cad -- "/Applications/HyperSeven CAD.app/Contents/MacOS
 }
 ```
 
-On Windows, open the AI panel in the app and press the connect button, or run `supercad mcp-config` to see the right path.
+On Linux, use the path of the unpacked file instead, for example `/home/you/.local/opt/hyperseven-cad/supercad`. The plugin finds it there by itself.
+
+On Windows, open the AI panel in the app and press the connect button, or run `supercad mcp-config` to see the right path. From version 1.8.1 the desktop app also asks once, at first start, whether to connect Claude Code or Codex.
 
 When the CAD window is open, the agent works in that window. Its changes arrive as purple proposals, and you accept or reject them.
 
@@ -83,7 +87,7 @@ For Korean HWP and HWPX forms, Word, Excel and PowerPoint files, see [hyperseven
 
 [![hyperseven-cad MCP server](https://glama.ai/mcp/servers/dongyoun/hyperseven-cad-mcp/badges/score.svg)](https://glama.ai/mcp/servers/dongyoun/hyperseven-cad-mcp)
 
-You can read about this server and its score on [Glama](https://glama.ai/mcp/servers/dongyoun/hyperseven-cad-mcp). It cannot run there, because the server is inside the desktop app. Install the app to try it.
+You can read about this server and its score on [Glama](https://glama.ai/mcp/servers/dongyoun/hyperseven-cad-mcp). It cannot run there, because the server comes with the app and is not part of this repository. Install the app to try it.
 
 ## Check the model without our app
 
@@ -99,13 +103,13 @@ cd examples && uv run --with ifcopenshell python verify.py library/library.ifc h
 - **The documents you make are yours.** The terms say so.
 - **Command-line builds work offline.** We ran sections 2 and 3 of the guide with the network blocked. No account or API key is needed.
 - **The Mac app is signed and notarized by Apple.** The SHA-256 of every download is in [latest-cad.json](https://hypersevenlabs.com/latest-cad.json).
-- **There is no Linux build**, so cloud agents that run on Linux cannot use it yet.
-- **The Windows steps in the guide are not tested by us on a clean computer yet.** Please open an issue if one fails.
+- **On Linux there is no window.** The command line and the MCP server need glibc 2.28 or later. `render` needs a graphics driver, and the guide says which package to install when there is no graphics card.
+- **The steps in the guide are run by a machine.** [A workflow](.github/workflows/guide.yml) takes the commands out of the guide and runs them with the published app on Debian 12, Ubuntu 24.04, Rocky Linux 9, macOS and Windows.
 
-Known problems in version 1.8.0:
+Known problems in version 1.8.1:
 
 - The built-in stair check does not cover round stairs or stairs under a sloped roof.
-- The op descriptions and the messages in `checks` are in Korean. Drawings come out in English with `SUPERCAD_LANG=en`.
+- Up to version 1.8.0, op descriptions and messages are in Korean. From 1.8.1 they follow the language of the computer, and `SUPERCAD_LANG=en` sets it.
 - Drawing sheets are A4 to A0. US Letter, Tabloid and Arch sizes are not available yet.
 - `render` needs a graphics device, which some agent sandboxes block. Drawings do not need one.
 - DWG export writes 3D elements as meshes. Use IFC when the BIM meaning matters.
@@ -114,7 +118,7 @@ These are concept designs. A licensed professional has to check structure and bu
 
 ## 한국어
 
-AI에게 문장 하나를 주면 건물 모델과 도면이 나옵니다. 위 도서관은 이 앱을 처음 보는 AI가 [안내문](AGENTS.md) 하나만 읽고 3분 14초 만에 지었습니다. 하이퍼세븐 캐드는 맥과 윈도우에서 쓰는 건축 캐드입니다. 받는 곳: https://hypersevenlabs.com/cad
+AI에게 문장 하나를 주면 건물 모델과 도면이 나옵니다. 위 도서관은 이 앱을 처음 보는 AI가 [안내문](AGENTS.md) 하나만 읽고 3분 14초 만에 지었습니다. 하이퍼세븐 캐드는 맥과 윈도우에서 쓰는 건축 캐드입니다. 리눅스에서는 창 없이 명령줄과 AI 연결만 됩니다(1.8.1부터). 받는 곳: https://hypersevenlabs.com/cad
 
 ---
 

@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.dongyoun/hyperseven-cad-mcp",
   "title": "HyperSeven CAD",
-  "description": "Architecture CAD and BIM for macOS and Windows: model buildings, read areas, save IFC and DWG.",
-  "version": "0.1.4",
+  "description": "Architecture CAD and BIM for macOS, Windows, Linux: model buildings, save IFC, DWG and drawings.",
+  "version": "0.1.5",
   "websiteUrl": "https://hypersevenlabs.com/en/cad",
   "repository": {
     "url": "https://github.com/dongyoun/hyperseven-cad-mcp",
@@ -12,8 +12,8 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/dongyoun/hyperseven-cad-mcp/releases/download/v0.1.4/hyperseven-cad-mcp.mcpb",
-      "fileSha256": "3b79e005de8d535fb4fabd9c38b23ba89f1579f375860cd0bbd5972f8c4281d4",
+      "identifier": "https://github.com/dongyoun/hyperseven-cad-mcp/releases/download/v0.1.5/hyperseven-cad-mcp.mcpb",
+      "fileSha256": "2a5333cb736bf5ae5513275d9251e5360298e1407c6a39b74c0ae6d4d544b74b",
       "transport": {
         "type": "stdio"
       }
