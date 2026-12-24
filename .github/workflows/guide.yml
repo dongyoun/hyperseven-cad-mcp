@@ -1,0 +1,52 @@
+name: Guide
+
+# Takes the commands out of AGENTS.md and runs them as they are written, with the published app.
+on:
+  push:
+    paths: ['AGENTS.md', '.github/**', 'plugins/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: ${{ matrix.image }} on ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: ubuntu-24.04, image: 'debian:12' }
+          - { runner: ubuntu-24.04, image: 'ubuntu:24.04' }
+          - { runner: ubuntu-24.04, image: 'rockylinux:9' }
+          - { runner: ubuntu-24.04, image: 'debian:11' }
+          - { runner: ubuntu-24.04-arm, image: 'debian:12' }
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: mkdir out && docker run --rm -v "$PWD:/repo:ro" -v "$PWD/out:/out" ${{ matrix.image }} bash /repo/.github/guide/linux.sh
+      - if: always()
+        run: echo "name=$(echo '${{ matrix.image }}-${{ matrix.runner }}' | tr ':' '-')" >> "$GITHUB_ENV"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: { name: '${{ env.name }}', path: out }
+
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash .github/guide/macos.sh
+        env: { OUT: out }
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: { name: macos, path: out }
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./.github/guide/windows.ps1
+        shell: pwsh
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: { name: windows, path: out }
