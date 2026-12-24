@@ -17,11 +17,11 @@ It took 3 minutes 14 seconds, including the time it spent looking at its own dra
 
 The tool behind it is [HyperSeven CAD](https://hypersevenlabs.com/en/cad?s=gh), an architecture CAD and BIM app for macOS and Windows. The app has a command line and an MCP server inside. For Linux there is a build with only those two, without a window (since version 1.8.1).
 
-## One picture and one number
+## A house from one picture of a floor plan
 
 <img src="examples/plan/standing.jpg" width="560" alt="A model with walls, doors and windows standing on the floor plan it was read from">
 
-An agent got a picture of a floor plan with one dimension on it. It built the house at real size in 2 minutes 18 seconds, with all four doors and seven windows where the plan shows them. It could not know about one high window, because the plan does not show it. [What it got, what it wrote, and what it missed](examples/plan).
+We drew a test house and gave an agent a picture of its floor plan with one dimension on it, plus the wall height. It built the house at real size in 2 minutes 18 seconds, with all four doors and seven windows where the plan shows them. It could not know about one high window, because the plan does not show it. [What it got, what it wrote, and what it missed](examples/plan).
 
 ## One house a day
 

@@ -1,4 +1,4 @@
-# One picture and one number
+# A house from one picture of a floor plan
 
 ![The model an AI built, standing on the floor plan it was read from](standing.jpg)
 
@@ -15,7 +15,7 @@ It finished in 2 minutes 18 seconds with HyperSeven CAD 1.8.1. Nobody edited the
 | Wall axes | – | same as the original, to the millimetre |
 | Position and width of doors and windows | – | same as the original |
 
-"The original" is [original.json](original.json), the model we drew the plan from. The agent did not see it. Compare it with [house.json](house.json), which the agent wrote. The origin of the agent's file is the outer corner of the house instead of the wall axis, so every coordinate is 0.1 m larger.
+"The original" is [original.json](original.json), a house we drew for this test. The plan is a picture of it. The agent did not see it. Compare it with [house.json](house.json), which the agent wrote. The origin of the agent's file is the outer corner of the house instead of the wall axis, so every coordinate is 0.1 m larger.
 
 ## What the picture could not tell
 
