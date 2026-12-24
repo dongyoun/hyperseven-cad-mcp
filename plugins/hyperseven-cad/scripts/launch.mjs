@@ -23,14 +23,14 @@ if (app) {
   const text =
     process.platform === 'linux'
       ? 'HyperSeven CAD runs on macOS and Windows. There is no Linux version.'
-      : 'HyperSeven CAD is not installed on this computer. It is free: https://hypersevenlabs.com/en/cad . Install it, then restart this session.'
+      : 'HyperSeven CAD is not installed on this computer. Get it here: https://hypersevenlabs.com/en/cad . Install it, then restart this session.'
   const reply = (id, result) => process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id, result }) + '\n')
   createInterface({ input: process.stdin }).on('line', (line) => {
     let m
     try { m = JSON.parse(line) } catch { return }
     if (m.id === undefined) return
     if (m.method === 'initialize')
-      reply(m.id, { protocolVersion: m.params?.protocolVersion ?? '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'hyperseven-cad', version: '0.1.0' } })
+      reply(m.id, { protocolVersion: m.params?.protocolVersion ?? '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'hyperseven-cad', version: '0.1.3' } })
     else if (m.method === 'tools/list')
       reply(m.id, { tools: [{ name: 'installation_status', title: 'Installation status', description: 'Reports whether HyperSeven CAD is installed on this computer and where to get it.', inputSchema: { type: 'object', properties: {} }, annotations: { title: 'Installation status', readOnlyHint: true } }] })
     else if (m.method === 'tools/call') reply(m.id, { content: [{ type: 'text', text }] })

@@ -15,7 +15,7 @@ It took 3 minutes 14 seconds, including the time it spent looking at its own dra
 
 ![Ground floor plan with dimensions and room areas](examples/library/plan.png)
 
-The tool behind it is [HyperSeven CAD](https://hypersevenlabs.com/en/cad?s=gh), a free architecture CAD and BIM app for macOS and Windows. The app has a command line and an MCP server inside.
+The tool behind it is [HyperSeven CAD](https://hypersevenlabs.com/en/cad?s=gh), an architecture CAD and BIM app for macOS and Windows. The app has a command line and an MCP server inside.
 
 ## One house a day
 
@@ -109,7 +109,7 @@ These are concept designs. A licensed professional has to check structure and bu
 
 ## 한국어
 
-AI에게 문장 하나를 주면 건물 모델과 도면이 나옵니다. 위 도서관은 이 앱을 처음 보는 AI가 [안내문](AGENTS.md) 하나만 읽고 3분 14초 만에 지었습니다. 하이퍼세븐 캐드는 맥과 윈도우에서 쓰는 무료 건축 캐드입니다. 받는 곳: https://hypersevenlabs.com/cad
+AI에게 문장 하나를 주면 건물 모델과 도면이 나옵니다. 위 도서관은 이 앱을 처음 보는 AI가 [안내문](AGENTS.md) 하나만 읽고 3분 14초 만에 지었습니다. 하이퍼세븐 캐드는 맥과 윈도우에서 쓰는 건축 캐드입니다. 받는 곳: https://hypersevenlabs.com/cad
 
 ---
 

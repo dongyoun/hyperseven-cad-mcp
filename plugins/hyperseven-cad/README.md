@@ -1,6 +1,6 @@
 # HyperSeven CAD plugin
 
-This plugin connects Claude to HyperSeven CAD, a free architecture CAD and BIM app for macOS and Windows. Claude can then build and edit a real building model: walls, slabs, doors, windows, stairs, roofs and rooms. It can read back room areas and quantities, and save IFC, DWG or a PDF drawing set.
+This plugin connects Claude to HyperSeven CAD, an architecture CAD and BIM app for macOS and Windows. Claude can then build and edit a real building model: walls, slabs, doors, windows, stairs, roofs and rooms. It can read back room areas and quantities, and save IFC, DWG or a PDF drawing set.
 
 ## What you need
 
