@@ -15,6 +15,7 @@ for name, text in {
     'install-linux.sh': one('bash', 'cad.tar.gz'),
     'install-macos.sh': one('bash', 'ditto'),
     'install-windows.ps1': one('powershell', 'HyperSevenCAD.exe'),
+    'build-windows.ps1': one('powershell', 'run house.json'),
     'house.json': one('json', 'arch.roof.create'),
     'image.json': one('json', 'draft.image'),
     'build.sh': one('bash', 'run house.json'),

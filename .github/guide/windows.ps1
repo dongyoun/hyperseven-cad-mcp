@@ -7,11 +7,9 @@ python .github/guide/blocks.py AGENTS.md w
 Set-Location w
 '=== Install, as written'
 . ./install-windows.ps1
-$cad = "$env:LOCALAPPDATA\Programs\HyperSeven CAD\supercad.com"
+'=== Build, as written'
+. ./build-windows.ps1
 & $cad --version
-'=== Build'
-& $cad run house.json -o house.sdz -o house.ifc -o house.dwg
-& $cad sheets house.sdz -o house-drawings.pdf
 & $cad info house.ifc
 '=== Render'
 $PSNativeCommandUseErrorActionPreference = $false
