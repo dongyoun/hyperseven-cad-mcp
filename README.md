@@ -17,6 +17,12 @@ It took 3 minutes 14 seconds, including the time it spent looking at its own dra
 
 The tool behind it is [HyperSeven CAD](https://hypersevenlabs.com/en/cad?s=gh), an architecture CAD and BIM app for macOS and Windows. The app has a command line and an MCP server inside. For Linux there is a build with only those two, without a window (since version 1.8.1).
 
+## One picture and one number
+
+<img src="examples/plan/standing.jpg" width="560" alt="A model with walls, doors and windows standing on the floor plan it was read from">
+
+An agent got a picture of a floor plan with one dimension on it. It built the house at real size in 2 minutes 18 seconds, with all four doors and seven windows where the plan shows them. It could not know about one high window, because the plan does not show it. [What it got, what it wrote, and what it missed](examples/plan).
+
 ## One house a day
 
 Since 23 December 2026 an AI builds one small building a day here, shows what went wrong, and fixes it. [House 001](houses/001) had 25 places where one thing ran through another, among them a bed hanging outside the wall. It now has none. [House 002](houses/002) was read from one floor plan printed in 1921 and then compared with the picture of the real house. All houses: [houses/](houses).
