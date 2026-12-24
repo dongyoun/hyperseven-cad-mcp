@@ -44,6 +44,12 @@ claude plugin marketplace add dongyoun/hyperseven-cad-mcp
 claude plugin install hyperseven-cad@hyperseven
 ```
 
+**Only the skill**, for Claude Code, Codex, Cursor and other agents:
+
+```bash
+npx skills add dongyoun/hyperseven-cad-mcp
+```
+
 **Codex**, on macOS:
 
 ```bash
@@ -66,6 +72,8 @@ codex mcp add hyperseven-cad -- "/Applications/HyperSeven CAD.app/Contents/MacOS
 On Windows, open the AI panel in the app and press the connect button, or run `supercad mcp-config` to see the right path.
 
 When the CAD window is open, the agent works in that window. Its changes arrive as purple proposals, and you accept or reject them.
+
+For Korean HWP and HWPX forms, Word, Excel and PowerPoint files, see [hyperseven-office-mcp](https://github.com/dongyoun/hyperseven-office-mcp).
 
 ## Glama listing
 
