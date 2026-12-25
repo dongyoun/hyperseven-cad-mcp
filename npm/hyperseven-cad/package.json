@@ -1,0 +1,15 @@
+{
+  "name": "hyperseven-cad",
+  "version": "0.1.0",
+  "description": "Command line and MCP server for HyperSeven CAD: building models, floor plans, IFC, DWG and PDF drawing sets for AI agents.",
+  "type": "module",
+  "bin": { "hyperseven-cad": "bin/hyperseven-cad.mjs" },
+  "files": ["bin", "NOTICE"],
+  "engines": { "node": ">=18" },
+  "keywords": ["mcp", "mcp-server", "cad", "bim", "ifc", "dwg", "architecture", "floor-plan", "ai-agent"],
+  "homepage": "https://hypersevenlabs.com/en/cad",
+  "bugs": { "email": "hypersevenlabs@gmail.com" },
+  "mcpName": "com.hypersevenlabs/hyperseven-cad",
+  "author": "HyperSeven Labs",
+  "license": "Apache-2.0"
+}

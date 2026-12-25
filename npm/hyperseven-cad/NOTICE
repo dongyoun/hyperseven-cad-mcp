@@ -1,0 +1,7 @@
+hyperseven-cad, the launcher for HyperSeven CAD
+© 2026 HyperSeven Labs
+
+This launcher is licensed under the Apache License, Version 2.0 (see LICENSE), as is HyperSeven CAD itself.
+The launcher contains no third-party code. HyperSeven CAD is a separate package or download and comes with its own
+LICENSE, NOTICE and third-party licences. One of its parts, supercad-skp, is a separate program licensed
+under the GNU General Public License v3.0 only.

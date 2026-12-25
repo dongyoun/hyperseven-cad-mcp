@@ -1,0 +1,46 @@
+name: npm packages
+
+# Builds the npm packages from the published app and tries them where only the npm registry can be reached.
+on:
+  push:
+    paths: ['npm/**', '.github/workflows/npm.yml', '.github/guide/sealed.sh']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sealed:
+    name: node ${{ matrix.node }} on ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: ubuntu-24.04, node: 18 }
+          - { runner: ubuntu-24.04, node: 24 }
+          - { runner: ubuntu-24.04-arm, node: 22 }
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: node --test
+        working-directory: npm/hyperseven-cad
+      - run: node npm/build.mjs out && ls -la out
+      - run: python3 .github/guide/blocks.py AGENTS.md blocks
+      - name: Start a private registry with the three packages
+        run: |
+          printf 'storage: ./store\nmax_body_size: 300mb\nauth: {htpasswd: {file: ./htpasswd}}\nuplinks: {}\npackages: {"**": {access: $all, publish: $all}}\n' > verdaccio.yaml
+          npx -y verdaccio@6 --config verdaccio.yaml --listen 0.0.0.0:4873 > verdaccio.log 2>&1 &
+          for i in $(seq 1 40); do curl -sf localhost:4873/-/ping && break; sleep 1; done
+          npm config set //localhost:4873/:_authToken nothing
+          for f in out/*.tgz; do npm publish "$f" --registry http://localhost:4873 2>&1 | tail -1; done
+      - name: Run it with nothing else reachable
+        run: |
+          docker network create --internal sealed
+          GW=$(docker network inspect sealed --format '{{(index .IPAM.Config 0).Gateway}}')
+          docker pull -q node:${{ matrix.node }}-bookworm-slim
+          docker run --rm --user node --network sealed -e npm_config_registry=http://$GW:4873 -e npm_config_update_notifier=false \
+            -v "$PWD/blocks:/blocks:ro" -v "$PWD/.github/guide/sealed.sh:/sealed.sh:ro" node:${{ matrix.node }}-bookworm-slim bash /sealed.sh
+      - if: failure()
+        run: tail -30 verdaccio.log
