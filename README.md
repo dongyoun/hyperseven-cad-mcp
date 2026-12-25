@@ -17,7 +17,7 @@ It took 3 minutes 14 seconds, including the time it spent looking at its own dra
 
 The tool behind it is [HyperSeven CAD](https://hypersevenlabs.com/en/cad?s=gh), an architecture CAD and BIM app for macOS and Windows. The app has a command line and an MCP server inside. For Linux there is a build with only those two, without a window (since version 1.8.1).
 
-## A house from one picture of a floor plan
+## Floor plan image to BIM model and IFC
 
 <img src="examples/plan/standing.jpg" width="560" alt="A model with walls, doors and windows standing on the floor plan it was read from">
 
@@ -25,7 +25,7 @@ We drew a test house and gave an agent a picture of its floor plan with one dime
 
 ## One house a day
 
-Since 23 December 2026 an AI builds one small building a day here, shows what went wrong, and fixes it. [House 001](houses/001) had 25 places where one thing ran through another, among them a bed hanging outside the wall. It now has none. [House 002](houses/002) was read from one floor plan printed in 1921 and then compared with the picture of the real house. All houses: [houses/](houses).
+Since 23 December 2026 an AI builds one small building a day here, shows what went wrong, and fixes it. [House 001](houses/001) had 25 places where one thing ran through another, among them a bed hanging outside the wall. It now has none. [House 002](houses/002) was read from one floor plan printed in 1921 and then compared with the picture of the real house. [House 003](houses/003) is a 19.8 m² studio where the AI tried a clothes drying rack in 1,775 places to see which ones leave you a way to the bed. All houses: [houses/](houses).
 
 <img src="houses/002/img/1-1921-and-now.jpg" width="420" alt="Top: a house in a 1921 catalogue. Bottom: the model an AI built from its floor plan, seen from the same side">
 
@@ -122,9 +122,22 @@ Known problems in version 1.8.2:
 
 These are concept designs. A licensed professional has to check structure and building codes before anyone builds.
 
-## 한국어
+## 한국어: 평면도 그림이나 글 한 줄로 BIM 모델과 도면 만들기
 
-AI에게 문장 하나를 주면 건물 모델과 도면이 나옵니다. 위 도서관은 이 앱을 처음 보는 AI가 [안내문](AGENTS.md) 하나만 읽고 3분 14초 만에 지었습니다. 하이퍼세븐 캐드는 맥과 윈도우에서 쓰는 건축 캐드입니다. 리눅스에서는 창 없이 명령줄과 AI 연결만 됩니다(1.8.1부터). 받는 곳: https://hypersevenlabs.com/cad
+평면도 그림 한 장과 치수 하나를 주거나 짓고 싶은 집을 글로 적으면, AI가 BIM 모델을 세우고 IFC, DWG, PDF 도면으로 저장합니다. 위 도서관은 이 앱을 처음 보는 AI가 [안내문](AGENTS.md) 하나만 읽고 3분 14초 만에 지었습니다.
+
+Claude Code나 Codex에 이 글을 붙여 넣으세요.
+
+```text
+https://hypersevenlabs.com/cad/agents.md 를 읽어 줘. 안 열리면
+https://dongyoun.github.io/sejong/cad/agents.md 를 읽어 줘.
+가로 10미터, 세로 8미터인 2층 주택을 박공지붕으로 만들어 줘.
+IFC 파일과 도면 PDF, 그림 한 장을 줘. 설치하기 전에는 나에게 먼저 물어봐 줘.
+```
+
+평면도로 해 보려면 [평면도 예제](https://hypersevenlabs.com/agents#plan)를 보세요. AI에게 준 그림과 나온 파일을 받을 수 있습니다.
+
+하이퍼세븐 캐드는 맥과 윈도우에서 쓰는 건축 캐드입니다. 리눅스에서는 창 없이 명령줄과 AI 연결만 됩니다(1.8.1부터). 받는 곳: https://hypersevenlabs.com/cad
 
 ---
 

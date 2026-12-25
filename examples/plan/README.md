@@ -1,4 +1,4 @@
-# A house from one picture of a floor plan
+# Floor plan image to BIM model, IFC and drawings
 
 ![The model an AI built, standing on the floor plan it was read from](standing.jpg)
 
