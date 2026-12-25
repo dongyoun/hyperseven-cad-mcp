@@ -19,6 +19,9 @@ for name, text in {
     'build-windows.ps1': one('powershell', 'run house.json'),
     'house.json': one('json', 'arch.roof.create'),
     'image.json': one('json', 'draft.image'),
+    'fix.json': one('json', 'bim.promote'),
+    'fix-1.sh': one('bash', 'convert received.ifc'),
+    'fix-2.sh': one('bash', 'run fix.json'),
     'build.sh': one('bash', 'run house.json'),
     'ops.sh': one('bash', 'ops arch.railing'),
 }.items():
