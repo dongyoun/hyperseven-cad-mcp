@@ -13,7 +13,7 @@ def one(kind, *words):
 out.mkdir(parents=True, exist_ok=True)
 for name, text in {
     'install-linux.sh': one('bash', 'cad.tar.gz'),
-    'install-npm.sh': one('bash', 'hyperseven-cad install'),
+    'install-npm.sh': one('bash', 'hyperseven-cad@latest --version'),
     'install-macos.sh': one('bash', 'ditto'),
     'install-windows.ps1': one('powershell', 'HyperSevenCAD.exe'),
     'build-windows.ps1': one('powershell', 'run house.json'),

@@ -32,7 +32,7 @@ if (app) {
 } else {
   const text =
     process.platform === 'linux'
-      ? 'The HyperSeven CAD command line is not installed on this computer. Ask the person first, then run `npx -y hyperseven-cad install`, which puts it into ~/.local/opt/hyperseven-cad. The steps without Node.js are in section 1 of https://hypersevenlabs.com/cad/agents.md . If it is somewhere else, set HYPERSEVEN_CAD to the path of the supercad file. Then restart this session.'
+      ? 'The HyperSeven CAD command line is not at its usual path on this computer, so its tools are not loaded here. Commands work without it: `npx -y hyperseven-cad run house.json -o house.ifc`. To load the tools, ask the person first, then run `npx -y hyperseven-cad install`, which puts it into ~/.local/opt/hyperseven-cad. The steps without Node.js are in section 1 of https://hypersevenlabs.com/cad/agents.md . If it is somewhere else, set HYPERSEVEN_CAD to the path of the supercad file. Then restart this session.'
       : 'HyperSeven CAD is not installed on this computer. Get it here: https://hypersevenlabs.com/en/cad . Install it, then restart this session.'
   const reply = (id, result) => process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id, result }) + '\n')
   createInterface({ input: process.stdin }).on('line', (line) => {
@@ -40,7 +40,7 @@ if (app) {
     try { m = JSON.parse(line) } catch { return }
     if (m.id === undefined) return
     if (m.method === 'initialize')
-      reply(m.id, { protocolVersion: m.params?.protocolVersion ?? '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'hyperseven-cad', version: '0.1.10' } })
+      reply(m.id, { protocolVersion: m.params?.protocolVersion ?? '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'hyperseven-cad', version: '0.1.11' } })
     else if (m.method === 'tools/list')
       reply(m.id, { tools: [{ name: 'installation_status', title: 'Installation status', description: 'Reports whether HyperSeven CAD is installed on this computer and where to get it.', inputSchema: { type: 'object', properties: {} }, annotations: { title: 'Installation status', readOnlyHint: true } }] })
     else if (m.method === 'tools/call') reply(m.id, { content: [{ type: 'text', text }] })

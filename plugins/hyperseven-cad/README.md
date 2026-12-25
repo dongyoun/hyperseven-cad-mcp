@@ -4,7 +4,7 @@ This plugin connects Claude to HyperSeven CAD, an architecture CAD and BIM app f
 
 ## What you need
 
-- HyperSeven CAD on this computer. Get it at https://hypersevenlabs.com/en/cad . On Linux, unpack it to `~/.local/opt/hyperseven-cad`, or set `HYPERSEVEN_CAD` to the path of the `supercad` file
+- HyperSeven CAD on this computer. Get it at https://hypersevenlabs.com/en/cad . On Linux, `npx -y hyperseven-cad install` puts it into `~/.local/opt/hyperseven-cad`. If it is in another folder, set `HYPERSEVEN_CAD` to the path of the `supercad` file
 - Node.js 18 or later, which starts the connection
 
 ## Install

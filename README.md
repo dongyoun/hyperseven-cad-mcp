@@ -48,7 +48,7 @@ If your agent gets a 403 from our site (Python's built-in `urllib` does), give i
 
 ## Connect it as a tool
 
-Install the app first: https://hypersevenlabs.com/en/cad?s=gh . On Linux with Node.js 18 or later, run `npx -y hyperseven-cad install`. The lines without Node.js are in [section 1 of the guide](AGENTS.md#1-install).
+Install the app first: https://hypersevenlabs.com/en/cad?s=gh . On Linux with Node.js 18 or later there is nothing to install: `npx -y hyperseven-cad run house.json -o house.ifc` brings the app from npm and runs it. The lines without Node.js are in [section 1 of the guide](AGENTS.md#1-install).
 
 **Claude Code**, as a plugin with a skill (needs Node.js 18 or later):
 
@@ -82,7 +82,7 @@ codex mcp add hyperseven-cad -- "/Applications/HyperSeven CAD.app/Contents/MacOS
 }
 ```
 
-On Linux, use `npx` as the command and `["-y", "hyperseven-cad", "mcp"]` as the arguments, or the path of the unpacked file, for example `/home/you/.local/opt/hyperseven-cad/supercad`. The plugin finds it there by itself.
+On Linux, use `npx` as the command and `["-y", "hyperseven-cad", "mcp"]` as the arguments, or the path of the unpacked file, for example `/home/you/.local/opt/hyperseven-cad/supercad`. The plugin needs that unpacked file. `npx -y hyperseven-cad install` puts it there, and the plugin finds it by itself.
 
 On Windows, open the AI panel in the app and press the connect button, or run `supercad mcp-config` to see the right path. From version 1.8.1 the desktop app also asks once, at first start, whether to connect Claude Code or Codex.
 
