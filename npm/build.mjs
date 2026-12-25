@@ -21,7 +21,7 @@ const version = latest.version
 const optionalDependencies = {}
 for (const cpu of ['x64', 'arm64']) {
   const { url, sha256 } = latest.linux[cpu].tgz
-  if (!url.includes(`/v${version}/`)) throw new Error(`${url} is not version ${version}`)
+  if (!url.startsWith(`https://github.com/dongyoun/hyperseven-cad/releases/download/v${version}/`)) throw new Error(`${url} is not a release file of version ${version}`)
   const data = await get(url)
   if (createHash('sha256').update(data).digest('hex') !== sha256) throw new Error(`SHA-256 of ${url}`)
   const name = `hyperseven-cad-linux-${cpu}`

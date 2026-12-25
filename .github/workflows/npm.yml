@@ -5,6 +5,7 @@ on:
   push:
     paths: ['npm/**', '.github/workflows/npm.yml', '.github/guide/sealed.sh']
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read

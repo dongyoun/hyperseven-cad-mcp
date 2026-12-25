@@ -1,0 +1,49 @@
+name: Publish to npm
+
+# Once an hour: when a new HyperSeven CAD version is out, builds the npm packages from it, tests them and publishes them.
+# npm trusts this workflow file in this repository (trusted publishing), so there is no token to keep.
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths: ['npm/**', '.github/workflows/publish-npm.yml']
+
+permissions:
+  contents: read
+
+concurrency: publish-npm-${{ github.ref }}
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    outputs:
+      new: ${{ steps.v.outputs.new }}
+    steps:
+      - id: v
+        run: |
+          APP=$(curl -fsSL https://hypersevenlabs.com/latest-cad.json | jq -r .version)
+          NPM=$(npm view hyperseven-cad version)
+          echo "app $APP, npm $NPM"
+          if [ "$(printf '%s\n%s\n' "$APP" "$NPM" | sort -V | tail -1)" != "$NPM" ]; then echo new=yes >> "$GITHUB_OUTPUT"; fi
+
+  test:
+    needs: check
+    if: needs.check.outputs.new == 'yes'
+    uses: ./.github/workflows/npm.yml
+
+  publish:
+    needs: test
+    runs-on: ubuntu-24.04
+    environment: ${{ github.ref == 'refs/heads/main' && 'npm' || '' }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: npm --version && node npm/build.mjs out
+      # Outside the main branch this only shows what would be published.
+      - run: npm/publish.sh out ${{ github.ref != 'refs/heads/main' && '--dry-run' || '' }}
