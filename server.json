@@ -13,7 +13,7 @@
     {
       "registryType": "mcpb",
       "identifier": "https://github.com/dongyoun/hyperseven-cad-mcp/releases/download/v0.1.8/hyperseven-cad-mcp.mcpb",
-      "fileSha256": "b920756bdfa09f5aabe7a3501b7346649fc8c6c32744aee3fbcd0dc51dc58e06",
+      "fileSha256": "c7931378be774ad35ebfa8fa9c3c50c24edb0c332af0bc1de1dd2af5fb64738b",
       "transport": {
         "type": "stdio"
       }
