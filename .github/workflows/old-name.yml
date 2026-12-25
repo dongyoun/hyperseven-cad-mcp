@@ -12,10 +12,10 @@ jobs:
     steps:
       - name: Install mcp-publisher
         run: |
-          curl -fsSL -o p.tar.gz https://github.com/modelcontextprotocol/registry/releases/download/v1.8.1/mcp-publisher_linux_amd64.tar.gz
-          echo "a06c9096dcb9727c13555b6be26c7effa707b01f06a4c561ba7a3635443cf2cc  p.tar.gz" | sha256sum -c -
+          curl -fsSL -o p.tar.gz https://github.com/modelcontextprotocol/registry/releases/download/v1.8.42/mcp-publisher_linux_amd64.tar.gz
+          echo "f4d61a0bff64fb829bb9be5baaa09e9d1fa3f63ada3f25d2017ce3a4109ba694  p.tar.gz" | sha256sum -c -
           tar xzf p.tar.gz mcp-publisher
       - name: Mark the old name as moved
         run: |
           ./mcp-publisher login github-oidc
-          ./mcp-publisher status --status deprecated --all-versions --message "Moved to com.hypersevenlabs/hyperseven-cad" io.github.dongyoun/hyperseven-cad-mcp
+          ./mcp-publisher status --status deprecated --all-versions --yes --message "Moved to com.hypersevenlabs/hyperseven-cad" io.github.dongyoun/hyperseven-cad-mcp
