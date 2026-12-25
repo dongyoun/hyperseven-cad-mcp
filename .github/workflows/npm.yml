@@ -34,7 +34,7 @@ jobs:
           npx -y verdaccio@6 --config verdaccio.yaml --listen 0.0.0.0:4873 > verdaccio.log 2>&1 &
           for i in $(seq 1 40); do curl -sf localhost:4873/-/ping && break; sleep 1; done
           npm config set //localhost:4873/:_authToken nothing
-          for f in out/*.tgz; do npm publish "$f" --registry http://localhost:4873 2>&1 | tail -1; done
+          for f in ./out/*.tgz; do npm publish "$f" --registry http://localhost:4873 --loglevel error; done
       - name: Run it with nothing else reachable
         run: |
           docker network create --internal sealed
