@@ -28,4 +28,6 @@ So ask the person about window heights and high windows.
 
 The plan is a clean drawing made by our own app, with walls on round numbers. A phone photo of a paper plan is harder. We have not measured that yet.
 
-In the picture above we took the roof off, cut the walls at 2.4 m and laid the plan under them. Files: [house.ifc](house.ifc), [drawings.pdf](drawings.pdf).
+In the picture above we took the roof off, cut the walls at 2.4 m and laid the plan under them.
+
+Files: [house.sdz](house.sdz) to keep editing in HyperSeven CAD, [house.ifc](house.ifc), and [drawings.pdf](drawings.pdf) with 9 sheets. On 25 December 2026 we made them again from the same [house.json](house.json) with version 1.8.1. The drawings are dimensioned to wall centres, so they show 11,400 mm where the plan shows 11,600 mm from outside to outside.

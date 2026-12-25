@@ -34,8 +34,9 @@ Since 23 December 2026 an AI builds one small building a day here, shows what we
 Paste this into Claude Code, Codex or another agent that can run commands on a Mac, Windows or Linux computer:
 
 ```text
-Read https://hypersevenlabs.com/cad/agents.md
-and model a two-storey house, 10 by 8 metres, with a gable roof.
+Read https://hypersevenlabs.com/cad/agents.md first. If it does not open,
+read https://dongyoun.github.io/sejong/cad/agents.md instead.
+Then model a two-storey house, 10 by 8 metres, with a gable roof.
 Give me the IFC, the drawing set and a picture. Ask me before you install anything.
 ```
 
