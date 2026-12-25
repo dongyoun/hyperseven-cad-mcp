@@ -15,7 +15,7 @@ This plugin connects Claude to HyperSeven CAD, an architecture CAD and BIM app f
 
 ## What it runs
 
-`scripts/launch.mjs` looks for the app in its usual install folder and starts the MCP server that is built into the app. The script downloads nothing and sends nothing. If the app is missing, it says where to get it.
+`scripts/launch.mjs` looks for the app in its usual install folder and starts the MCP server that is built into the app. The script downloads nothing and sends nothing. If the app is missing, it says where to get it. The app itself, from version 1.8.3, sends one short message a day per AI tool to say that it was used, without documents, file names or prompts. An empty file `.hyperseven/no-count` in your home folder or `HYPERSEVEN_NO_COUNT=1` turns that off.
 
 The MCP server runs on your computer. It reads and writes the CAD files you ask Claude to work on. It needs no sign-in and no API key. When the CAD window is open, Claude works in that window. Its changes appear as purple proposals, and you accept or reject them.
 

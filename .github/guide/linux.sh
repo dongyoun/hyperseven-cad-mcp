@@ -46,6 +46,21 @@ P
 "$CAD" run image.json -o image.sdz | tee image.txt
 grep -q '"m_per_px":0.01' image.txt
 
+step "Change a window in a received IFC file, as written"
+cp house.ifc received.ifc; export CAD
+bash -e fix-1.sh
+G=$(python3 - <<'P'
+import json
+w = next(e for e in map(json.loads, open('received.sd/model/elements.jsonl')) if e['type'] == 'arch.Window')
+t = open('fix.json').read().replace('ID_OF_THE_WINDOW', w['id'])
+open('fix.json', 'w').write(t)
+print(w['ext']['ifc']['GlobalId'])
+P
+)
+bash -e fix-2.sh | tee fix.txt | head -c 600
+grep -q '"lost": *\[\]' fix.txt
+grep -F "'$G'" changed.ifc; grep -F "'$G'" changed.ifc | grep -qE ',2\.?0*,'
+
 step "MCP server"
 python3 /repo/.github/guide/mcp.py "$CAD" mcp
 

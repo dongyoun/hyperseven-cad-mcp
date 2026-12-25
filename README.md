@@ -108,12 +108,13 @@ cd examples && uv run --with ifcopenshell python verify.py library/library.ifc h
 
 - **The app is closed source.** This repository (guide, plugin, launcher, examples) is MIT. The app has [its own terms](https://hypersevenlabs.com/en/terms).
 - **The documents you make are yours.** The terms say so.
-- **Command-line builds work offline.** We ran sections 2 and 3 of the guide with the network blocked. No account or API key is needed.
+- **Building and drawing work offline.** We ran sections 2 and 3 of the guide with the network blocked. No account or API key is needed.
+- **What the app sends.** From version 1.8.3, on a day when an AI tool or the command line uses the app, it sends one message per tool: version, operating system, where the app came from, how it was used, the name of the AI tool from a fixed list, and whether it is the first use of that day, week or month. It does not send documents, file names or prompts. To turn this off, create an empty file `.hyperseven/no-count` in the home folder, or set `HYPERSEVEN_NO_COUNT=1`. Details: https://hypersevenlabs.com/en/privacy
 - **The Mac app is signed and notarized by Apple.** The SHA-256 of every download is in [latest-cad.json](https://hypersevenlabs.com/latest-cad.json).
 - **On Linux there is no window.** The command line and the MCP server need glibc 2.28 or later. `render` needs a graphics driver, and the guide says which package to install when there is no graphics card.
 - **The steps in the guide are run by a machine.** [A workflow](.github/workflows/guide.yml) takes the commands out of the guide and runs them with the published app on Debian 12, Ubuntu 24.04, Rocky Linux 9, macOS and Windows.
 
-Known problems in version 1.8.2:
+Known problems in version 1.8.3:
 
 - The built-in stair check does not cover round stairs or stairs under a sloped roof.
 - Up to version 1.8.0, op descriptions and messages are in Korean. From 1.8.1 they follow the language of the computer, and `SUPERCAD_LANG=en` sets it.
