@@ -31,7 +31,7 @@ for (const cpu of ['x64', 'arm64']) {
   run('tar', ['-xzf', join(work, 'a.tgz'), '-C', dir, '--strip-components', '1'])
   writeFileSync(join(dir, 'source'), 'npm\n') // the app reads this to tell an npm install from the other ways to install it
   writeFileSync(join(dir, 'README.md'), `# ${name}\n\nThe command line and MCP server of [HyperSeven CAD](https://hypersevenlabs.com/en/cad) ${version} for Linux ${cpu}. It needs glibc 2.28 or later.\n\nYou do not install this package yourself. [hyperseven-cad](https://www.npmjs.com/package/hyperseven-cad) brings it along: \`npx -y hyperseven-cad --help\`.\n\nThe files are those of ${url}\n\nHyperSeven CAD is under the Apache License 2.0. supercad-skp in this package is a separate program under GPL-3.0-only. Its complete source: https://github.com/dongyoun/hyperseven-cad/releases/download/v${version}/supercad-skp-${version}-source.tar.gz . The licences of all parts are in LICENSE.txt, NOTICE.txt and the licenses folder.\n`)
-  writeFileSync(join(dir, 'package.json'), JSON.stringify({ name, version, description: `HyperSeven CAD command line and MCP server for Linux ${cpu}. Installed by the hyperseven-cad package.`, os: ['linux'], cpu: [cpu], libc: ['glibc'], ...same, license: 'Apache-2.0 AND GPL-3.0-only' }, null, 2) + '\n')
+  writeFileSync(join(dir, 'package.json'), JSON.stringify({ name, version, description: `HyperSeven CAD command line and MCP server for Linux ${cpu}. Installed by the hyperseven-cad package.`, os: ['linux'], cpu: [cpu], libc: ['glibc'], ...same, license: 'SEE LICENSE IN LICENSE.txt' }, null, 2) + '\n')
   pack(dir)
   optionalDependencies[name] = version
 }

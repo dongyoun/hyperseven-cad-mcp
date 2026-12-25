@@ -7,6 +7,8 @@ cd "$(mktemp -d)"; cad() { npx -y hyperseven-cad "$@"; }
 echo "=== The first command, with no install step"; time cad --version
 cad where
 echo "=== Build"; cad run /blocks/house.json -o house.sdz -o house.ifc -o house.dwg; cad sheets house.sdz -o house.pdf; ls -la
+echo "=== SketchUp file, there and back"; cad convert house.sdz house.skp; cad convert house.skp back.ifc; [ -s back.ifc ]
+echo "=== From a folder that cannot be written"; app=$(dirname "$(cad where)"); ls -l "$app/supercad" "$app/supercad-skp"; cat "$app/source"; chmod -R a-w "$app"; "$app/supercad" run /blocks/house.json -o sealed.sdz -o sealed.ifc; [ -s sealed.ifc ]; chmod -R u+w "$app"
 echo "=== A mistyped command"; set +e; cad rendr house.sdz; code=$?; set -e; echo "exit $code"; [ $code = 2 ]
 echo "=== MCP server"
 { echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"npm-check","version":"1"}}}'
