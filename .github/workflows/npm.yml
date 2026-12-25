@@ -41,7 +41,7 @@ jobs:
           docker network create --internal sealed
           GW=$(docker network inspect sealed --format '{{(index .IPAM.Config 0).Gateway}}')
           docker pull -q node:${{ matrix.node }}-bookworm-slim
-          docker run --rm --user node --network sealed -e npm_config_registry=http://$GW:4873 -e npm_config_update_notifier=false \
+          docker run --rm --user node --network sealed -e HYPERSEVEN_NO_COUNT=1 -e npm_config_registry=http://$GW:4873 -e npm_config_update_notifier=false \
             -v "$PWD/blocks:/blocks:ro" -v "$PWD/.github/guide/sealed.sh:/sealed.sh:ro" node:${{ matrix.node }}-bookworm-slim bash /sealed.sh
       - if: failure()
         run: tail -30 verdaccio.log
