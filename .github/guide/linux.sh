@@ -30,7 +30,7 @@ bash -e build.sh
 for k in IFCWALL IFCDOOR IFCWINDOW IFCSLAB IFCSTAIR IFCROOF IFCSPACE; do echo "$k $(grep -cE "= *$k(STANDARDCASE)?\(" house.ifc)"; done
 
 step "Look up a command, as written"
-bash -e ops.sh | tee ops.txt | head -c 700
+bash -e ops.sh > ops.txt; head -c 700 ops.txt
 ! grep -qP '[가-힣]' ops.txt
 
 step "A mistyped command"
@@ -57,9 +57,9 @@ open('fix.json', 'w').write(t)
 print(w['ext']['ifc']['GlobalId'])
 P
 )
-bash -e fix-2.sh | tee fix.txt | head -c 600
+bash -e fix-2.sh > fix.txt; head -c 600 fix.txt
 grep -q '"lost": *\[\]' fix.txt
-grep -F "'$G'" changed.ifc; grep -F "'$G'" changed.ifc | grep -qE ',2\.?0*,'
+grep -F "'$G'" changed.ifc > window.txt; cat window.txt; grep -qE ',2\.?0*,' window.txt
 
 step "MCP server"
 python3 /repo/.github/guide/mcp.py "$CAD" mcp
