@@ -1,13 +1,13 @@
 name: Publish
 
-# A version tag builds the MCPB bundle, attaches it to a GitHub release and lists it in the MCP registry.
+# A version tag builds the MCPB bundle and attaches it to a GitHub release.
+# The MCP registry entry (com.hypersevenlabs/hyperseven-cad) is published separately, with the key of the company domain.
 on:
   push:
     tags: ['v*']
 
 permissions:
   contents: write
-  id-token: write
 
 jobs:
   publish:
@@ -32,12 +32,3 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" hyperseven-cad-mcp.mcpb --title "$GITHUB_REF_NAME" --generate-notes
-      - name: Install mcp-publisher
-        run: |
-          curl -fsSL -o p.tar.gz https://github.com/modelcontextprotocol/registry/releases/download/v1.8.1/mcp-publisher_linux_amd64.tar.gz
-          echo "a06c9096dcb9727c13555b6be26c7effa707b01f06a4c561ba7a3635443cf2cc  p.tar.gz" | sha256sum -c -
-          tar xzf p.tar.gz mcp-publisher
-      - name: List in the MCP registry
-        run: |
-          ./mcp-publisher login github-oidc
-          ./mcp-publisher publish

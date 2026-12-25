@@ -1,0 +1,21 @@
+name: Old registry name
+
+# Run once by hand: marks the old MCP registry entry as moved. The new entry is com.hypersevenlabs/hyperseven-cad.
+on: workflow_dispatch
+
+permissions:
+  id-token: write
+
+jobs:
+  deprecate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install mcp-publisher
+        run: |
+          curl -fsSL -o p.tar.gz https://github.com/modelcontextprotocol/registry/releases/download/v1.8.1/mcp-publisher_linux_amd64.tar.gz
+          echo "a06c9096dcb9727c13555b6be26c7effa707b01f06a4c561ba7a3635443cf2cc  p.tar.gz" | sha256sum -c -
+          tar xzf p.tar.gz mcp-publisher
+      - name: Mark the old name as moved
+        run: |
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher status --status deprecated --all-versions --message "Moved to com.hypersevenlabs/hyperseven-cad" io.github.dongyoun/hyperseven-cad-mcp
