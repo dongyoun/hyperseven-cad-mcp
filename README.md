@@ -42,7 +42,7 @@ Give me the IFC, the drawing set and a picture. Ask me before you install anythi
 
 Have a floor plan as a picture? Put it in the folder and name one length you know, such as a dimension written on the plan. From version 1.8.1 the app scales the whole picture from that one length.
 
-Working in feet and inches? Say so in the request, for example "32 by 26 feet, dimensions in feet and inches". The drawings then show `32'-0"` and areas in ft². From version 1.8.2 the sheets are on US paper, from Letter to ARCH E, at a scale such as 1/8" = 1'-0".
+Working in feet and inches? Say so in the request, for example "32 by 26 feet, dimensions in feet and inches". The drawings then show `32'-0"` and areas in ft². From version 1.8.2 the sheets are on US paper, from Letter to ARCH E, at a scale such as 1/8" = 1'-0". [A 32 by 26 foot cottage](examples/us-house) shows the file and the sheets.
 
 If your agent gets a 403 from our site (Python's built-in `urllib` does), give it [AGENTS.md](AGENTS.md) or https://dongyoun.github.io/sejong/cad/agents.md instead. It is the same guide. Files on our site open at the same path on that copy, for example https://dongyoun.github.io/sejong/examples/cad/plan/plan.png.
 
