@@ -3,7 +3,7 @@
   "name": "com.hypersevenlabs/hyperseven-cad",
   "title": "HyperSeven CAD",
   "description": "Architecture CAD and BIM for macOS, Windows, Linux: model buildings, save IFC, DWG and drawings.",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "websiteUrl": "https://hypersevenlabs.com/en/cad",
   "repository": {
     "url": "https://github.com/dongyoun/hyperseven-cad-mcp",
@@ -12,7 +12,7 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/dongyoun/hyperseven-cad-mcp/releases/download/v0.1.7/hyperseven-cad-mcp.mcpb",
+      "identifier": "https://github.com/dongyoun/hyperseven-cad-mcp/releases/download/v0.1.8/hyperseven-cad-mcp.mcpb",
       "fileSha256": "b920756bdfa09f5aabe7a3501b7346649fc8c6c32744aee3fbcd0dc51dc58e06",
       "transport": {
         "type": "stdio"
