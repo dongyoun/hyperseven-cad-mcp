@@ -46,14 +46,18 @@ jobs:
       - run: docker run --rm --user node -v "$PWD/blocks:/blocks:ro" -v "$PWD/.github/guide/npm.sh:/npm.sh:ro" node:${{ matrix.node }}-bookworm-slim bash /npm.sh
 
   macos:
-    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v7
       - run: bash .github/guide/macos.sh
         env: { OUT: out }
       - if: always()
         uses: actions/upload-artifact@v7
-        with: { name: macos, path: out }
+        with: { name: '${{ matrix.runner }}', path: out }
 
   windows:
     runs-on: windows-latest
