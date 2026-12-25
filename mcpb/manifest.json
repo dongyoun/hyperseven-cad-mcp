@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "hyperseven-cad-mcp",
   "display_name": "HyperSeven CAD",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Connects to the MCP server inside the HyperSeven CAD app: BIM models, floor plans, IFC and DWG.",
   "author": { "name": "HyperSeven Labs", "email": "hypersevenlabs@gmail.com", "url": "https://hypersevenlabs.com" },
   "repository": { "type": "git", "url": "https://github.com/dongyoun/hyperseven-cad-mcp" },

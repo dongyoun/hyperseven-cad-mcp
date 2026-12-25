@@ -42,7 +42,7 @@ Give me the IFC, the drawing set and a picture. Ask me before you install anythi
 
 Have a floor plan as a picture? Put it in the folder and name one length you know, such as a dimension written on the plan. From version 1.8.1 the app scales the whole picture from that one length.
 
-Working in feet and inches? Say so in the request, for example "32 by 26 feet, dimensions in feet and inches". The drawings then show `32'-0"` and areas in ft².
+Working in feet and inches? Say so in the request, for example "32 by 26 feet, dimensions in feet and inches". The drawings then show `32'-0"` and areas in ft². From version 1.8.2 the sheets are on US paper, from Letter to ARCH E, at a scale such as 1/8" = 1'-0".
 
 If your agent gets a 403 from our site (Python's built-in `urllib` does), give it [AGENTS.md](AGENTS.md) or https://dongyoun.github.io/sejong/cad/agents.md instead. It is the same guide. Files on our site open at the same path on that copy, for example https://dongyoun.github.io/sejong/examples/cad/plan/plan.png.
 
@@ -113,11 +113,10 @@ cd examples && uv run --with ifcopenshell python verify.py library/library.ifc h
 - **On Linux there is no window.** The command line and the MCP server need glibc 2.28 or later. `render` needs a graphics driver, and the guide says which package to install when there is no graphics card.
 - **The steps in the guide are run by a machine.** [A workflow](.github/workflows/guide.yml) takes the commands out of the guide and runs them with the published app on Debian 12, Ubuntu 24.04, Rocky Linux 9, macOS and Windows.
 
-Known problems in version 1.8.1:
+Known problems in version 1.8.2:
 
 - The built-in stair check does not cover round stairs or stairs under a sloped roof.
 - Up to version 1.8.0, op descriptions and messages are in Korean. From 1.8.1 they follow the language of the computer, and `SUPERCAD_LANG=en` sets it.
-- Drawing sheets are A4 to A0. US Letter, Tabloid and Arch sizes are not available yet.
 - `render` needs a graphics device, which some agent sandboxes block. Drawings do not need one.
 - DWG export writes 3D elements as meshes. Use IFC when the BIM meaning matters.
 
