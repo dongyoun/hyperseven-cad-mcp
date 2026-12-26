@@ -1,10 +1,11 @@
 name: Publish to npm
 
-# Once an hour: when a new HyperSeven CAD version is out, builds the npm packages from it, tests them and publishes them.
+# When a new HyperSeven CAD version is out, builds the npm packages from it, tests them and publishes them.
+# GitHub often skips scheduled runs, so it looks three times an hour. Right after a release, start it by hand: gh workflow run publish-npm.yml
 # npm trusts this workflow file in this repository (trusted publishing), so there is no token to keep.
 on:
   schedule:
-    - cron: '17 * * * *'
+    - cron: '9,29,49 * * * *'
   workflow_dispatch:
   push:
     branches-ignore: [main]
