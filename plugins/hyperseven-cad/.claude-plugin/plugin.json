@@ -1,7 +1,7 @@
 {
   "name": "hyperseven-cad",
   "displayName": "HyperSeven CAD",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "description": "Build and edit architectural models with HyperSeven CAD, a CAD and BIM app for macOS and Windows with a command line for Linux: walls, doors, windows, stairs, roofs and rooms, saved as IFC, DWG or a PDF drawing set.",
   "author": { "name": "HyperSeven Labs", "email": "hypersevenlabs@gmail.com", "url": "https://hypersevenlabs.com" },
   "homepage": "https://hypersevenlabs.com/en/cad",

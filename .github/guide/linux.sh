@@ -29,6 +29,11 @@ add mesa-vulkan-drivers
 bash -e build.sh
 for k in IFCWALL IFCDOOR IFCWINDOW IFCSLAB IFCSTAIR IFCROOF IFCSPACE; do echo "$k $(grep -cE "= *$k(STANDARDCASE)?\(" house.ifc)"; done
 
+step "Four views in one picture"
+"$CAD" render house.sdz --view four -o four.png
+"$CAD" render house.sdz --view four --cut-z 4.5 -o four-cut.png
+[ -s four.png ]; [ -s four-cut.png ]
+
 step "Look up a command, as written"
 bash -e ops.sh > ops.txt; head -c 700 ops.txt
 ! grep -qP '[가-힣]' ops.txt

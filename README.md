@@ -114,7 +114,7 @@ cd examples && uv run --with ifcopenshell python verify.py library/library.ifc h
 - **On Linux there is no window.** The command line and the MCP server need glibc 2.28 or later. `render` needs a graphics driver, and the guide says which package to install when there is no graphics card.
 - **The steps in the guide are run by a machine.** [A workflow](.github/workflows/guide.yml) takes the commands out of the guide and runs them with the published app on Debian 12, Ubuntu 24.04, Rocky Linux 9, macOS and Windows.
 
-Known problems in version 1.8.3:
+Known problems in version 1.8.4:
 
 - The built-in stair check does not cover round stairs or stairs under a sloped roof.
 - Up to version 1.8.0, op descriptions and messages are in Korean. From 1.8.1 they follow the language of the computer, and `SUPERCAD_LANG=en` sets it.
