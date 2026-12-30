@@ -74,6 +74,8 @@ The command line is then at:
 
 With Node.js 18 or later, `npx -y hyperseven-cad` works on macOS and Windows too. It finds the installed app in any of these places and passes the rest of the line on to it, for example `npx -y hyperseven-cad run house.json -o house.ifc`. `npx -y hyperseven-cad where` prints the path it found. If PowerShell answers that running scripts is disabled, write `npx.cmd`.
 
+To change a building file you received, such as a window in an IFC file, do not rebuild it. Go to [Change an IFC file you received](#change-an-ifc-file-you-received).
+
 ## 2. Build a two-storey house
 
 Units are metres and degrees. From version 1.8.2 a length can also carry its unit as text, such as `"300mm"` or `"12'-6\""`. Plan north is +y. `$3` is the id made by op number 3, counting from 0. `$3.ids.0` is the first id when an op makes several. Walls from `arch.walls.rect` come in the order south, east, north, west, and each wall starts at its counterclockwise corner, so an `offset` counts from there to the near edge of the door or window. `arch.wall.attach` carries walls up to the underside of a pitched roof; without it there is a gap under the roof. The whole file is applied together: if one op fails, nothing is saved, the exit code is 1, and the message names the op. A wall axis is the middle of the wall, so a 10 × 8 m house with 0.2 m walls has its axes at 0.1 and 9.9. The plan drawings measure from axis to axis too, so this house is marked 9800 × 7800 there. The top of a slab is at its level, so walls below a 0.2 m slab are 0.2 m shorter than the storey.
