@@ -3,6 +3,7 @@ name: npm packages
 # Builds the npm packages from the published app and tries them where only the npm registry can be reached.
 on:
   push:
+    branches: [main]
     paths: ['npm/**', '.github/workflows/npm.yml', '.github/guide/sealed.sh']
   workflow_dispatch:
   workflow_call:
