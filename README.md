@@ -1,12 +1,18 @@
 # Let an AI agent model a building: IFC, DWG and a drawing set from one request
 
-![A two-storey village library modelled by an AI agent](examples/library/library.jpg)
+![HyperSeven CAD 2027 with the Timber Office open: 3D, level 6 plan, south elevation and top view](examples/timber-office/app.jpg)
 
-An AI coding agent (Codex, in a new session) built this library. All it had was [one guide](AGENTS.md) and this request:
+[HyperSeven CAD](https://hypersevenlabs.com/en/cad?s=gh) is one app for drawings, 3D modelling and BIM, for macOS and Windows. The picture shows the Timber Office, a 21-storey building. [You can download its model](https://hypersevenlabs.com/en/references#ref-timber-office).
+
+The app has a command line and an MCP server inside, so an AI agent can work in the same window as you, or without a window. For Linux there is a build with only those two.
+
+## A library from one request
+
+An AI coding agent (Codex, in a new session) built a two-storey library. All it had was [one guide](AGENTS.md) and this request:
 
 > Design a small two-storey village library, about 18 m by 12 m. Ground floor: entrance hall, reading room, children room, toilet. Upper floor: study room, meeting room, staff office.
 
-It took 3 minutes 14 seconds, including the time it spent looking at its own drawings. It found that the stair ran past the hole in the floor above and fixed it. Nobody edited the model. We only rendered the picture above from it, because the agent's sandbox had no graphics device. On 24 December 2026 we made the files below again from the same `library.json` with version 1.8.0, which links all 50 doors and windows to their walls. Version 1.7.3 linked 25 of them.
+It took 3 minutes 14 seconds, including the time it spent looking at its own drawings. It found that the stair ran past the hole in the floor above and fixed it. Nobody edited the model. On 24 December 2026 we made the files below again from the same `library.json` with version 1.8.0, which links all 50 doors and windows to their walls. Version 1.7.3 linked 25 of them.
 
 - [library.json](examples/library/library.json): the input the agent wrote
 - [library.ifc](examples/library/library.ifc): the BIM model, with 8 rooms and their areas
@@ -15,19 +21,13 @@ It took 3 minutes 14 seconds, including the time it spent looking at its own dra
 
 ![Ground floor plan with dimensions and room areas](examples/library/plan.png)
 
-The tool behind it is [HyperSeven CAD](https://hypersevenlabs.com/en/cad?s=gh), one app for drawings, 3D modelling and BIM, for macOS and Windows. The app has a command line and an MCP server inside. For Linux there is a build with only those two, without a window.
-
 ## Floor plan image to BIM model and IFC
-
-<img src="examples/plan/standing.jpg" width="560" alt="A model with walls, doors and windows standing on the floor plan it was read from">
 
 We drew a test house and gave an agent a picture of its floor plan with one dimension on it, plus the wall height. It built the house at real size in 2 minutes 18 seconds, with all four doors and seven windows where the plan shows them. It could not know about one high window, because the plan does not show it. [What it got, what it wrote, and what it missed](examples/plan).
 
-## One house a day
+## Houses with their mistakes
 
-Since 23 December 2026 an AI builds one small building a day here, shows what went wrong, and fixes it. [House 001](houses/001) had 25 places where one thing ran through another, among them a bed hanging outside the wall. It now has none. [House 002](houses/002) was read from one floor plan printed in 1921 and then compared with the picture of the real house. [House 003](houses/003) is a 19.8 m² studio where the AI tried a clothes drying rack in 1,775 places to see which ones leave you a way to the bed. All houses: [houses/](houses).
-
-<img src="houses/002/img/1-1921-and-now.jpg" width="420" alt="Top: a house in a 1921 catalogue. Bottom: the model an AI built from its floor plan, seen from the same side">
+In December 2026 an AI built three small houses here. Each folder shows the first try, what went wrong and how it was fixed. [House 001](houses/001) had 25 places where one thing ran through another. It now has none. [House 002](houses/002) was read from a floor plan printed in 1921 and then compared with the picture of the real house. All of them: [houses/](houses).
 
 ## Give it to your agent
 
@@ -106,7 +106,7 @@ cd examples && uv run --with ifcopenshell python verify.py library/library.ifc h
 
 ## What to know before you use it
 
-- **The app is closed source.** This repository (guide, plugin, launcher, examples) is MIT. The app has [its own terms](https://hypersevenlabs.com/en/terms).
+- **The app is closed source.** This repository (guide, plugin, launcher, examples) is MIT, except the picture of the Timber Office. The app has [its own terms](https://hypersevenlabs.com/en/terms).
 - **The documents you make are yours.** The terms say so.
 - **Building and drawing work offline.** We ran sections 2 and 3 of the guide with the network blocked. No account or API key is needed.
 - **What the app sends.** On a day when an AI tool or the command line uses the app, it sends one message per tool: version, operating system, where the app came from, how it was used, the name of the AI tool from a fixed list, and whether it is the first use of that day, week or month. It does not send documents, file names or prompts. To turn this off, create an empty file `.hyperseven/no-count` in the home folder, or set `HYPERSEVEN_NO_COUNT=1`. From version 2027.0.0 the app also reads a small settings file (hypersevenlabs.com/pro.json). The command line and the MCP server read it at most once a day. That request carries nothing about you or your files. Details: https://hypersevenlabs.com/en/privacy
