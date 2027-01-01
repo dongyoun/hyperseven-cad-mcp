@@ -27,7 +27,7 @@ else {
 
 function missing() {
   return process.platform === 'linux'
-    ? 'HyperSeven CAD is not installed. Run `npx -y hyperseven-cad install` to put its command line into ~/.local/opt/hyperseven-cad (about 50 MB).'
+    ? 'HyperSeven CAD is not installed. Run `npx -y hyperseven-cad install` to put its command line into ~/.local/opt/hyperseven-cad (about 60 MB).'
     : `HyperSeven CAD is not installed. Get it at https://hypersevenlabs.com/en/cad or follow section 1 of ${GUIDE}`
 }
 

@@ -1,6 +1,6 @@
 # hyperseven-cad
 
-The command line and MCP server of [HyperSeven CAD](https://hypersevenlabs.com/en/cad), an architecture CAD and BIM app. An AI agent can build a house from a JSON file or from a picture of a floor plan, and save IFC, DWG and a PDF drawing set.
+The command line and MCP server of [HyperSeven CAD](https://hypersevenlabs.com/en/cad), one app for drawings, 3D modelling and BIM. An AI agent can build a house from a JSON file or from a picture of a floor plan, and save IFC, DWG and a PDF drawing set.
 
 ## Linux
 
@@ -9,13 +9,13 @@ npx -y hyperseven-cad run house.json -o house.sdz -o house.ifc
 npx -y hyperseven-cad sheets house.sdz -o house.pdf
 ```
 
-There is no install step. npm brings the app for your processor (x64 or arm64, about 50 MB) as a package of its own, so it also works on machines that can reach the npm registry and nothing else. It needs glibc 2.28 or later. There is no app window on Linux.
+There is no install step. npm brings the app for your processor (x64 or arm64, about 60 MB) as a package of its own, so it also works on machines that can reach the npm registry and nothing else. It needs glibc 2.28 or later. There is no app window on Linux.
 
 `npx -y hyperseven-cad install` puts the app into `~/.local/opt/hyperseven-cad`, for scripts and MCP clients that need a fixed path.
 
 ## macOS and Windows
 
-Install the app first: https://hypersevenlabs.com/en/cad . On Windows, both the installer from that page and the Microsoft Store version (1.8.2 or later) work. This package then finds the app, and the commands above work the same way. If PowerShell answers `running scripts is disabled on this system`, write `npx.cmd` in place of `npx`.
+Install the app first: https://hypersevenlabs.com/en/cad . On Windows, both the installer from that page and the Microsoft Store version work. This package then finds the app, and the commands above work the same way. If PowerShell answers `running scripts is disabled on this system`, write `npx.cmd` in place of `npx`.
 
 ## Connect it to an AI app
 

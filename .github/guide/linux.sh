@@ -66,6 +66,9 @@ bash -e fix-2.sh > fix.txt; head -c 600 fix.txt
 grep -q '"lost": *\[\]' fix.txt
 grep -F "'$G'" changed.ifc > window.txt; cat window.txt; grep -qE ',2\.?0*,' window.txt
 
+step "A solid with two holes, as written"
+bash -e plate.sh; [ "$(grep -c CYLINDRICAL_SURFACE plate.step)" = 2 ]
+
 step "MCP server"
 python3 /repo/.github/guide/mcp.py "$CAD" mcp
 

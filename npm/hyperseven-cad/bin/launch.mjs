@@ -15,7 +15,7 @@ if (app) {
 } else {
   const text =
     process.platform === 'linux'
-      ? 'HyperSeven CAD is not installed on this computer. After asking the person, run `npx -y hyperseven-cad install` (about 50 MB), then restart this session.'
+      ? 'HyperSeven CAD is not installed on this computer. After asking the person, run `npx -y hyperseven-cad install` (about 60 MB), then restart this session.'
       : 'HyperSeven CAD is not installed on this computer. Get it here: https://hypersevenlabs.com/en/cad . Install it, then restart this session.'
   const reply = (id, result) => process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id, result }) + '\n')
   createInterface({ input: process.stdin }).on('line', (line) => {

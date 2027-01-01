@@ -1,6 +1,6 @@
 # HyperSeven CAD plugin
 
-This plugin connects Claude to HyperSeven CAD, an architecture CAD and BIM app for macOS and Windows, with a command line for Linux. Claude can then build and edit a real building model: walls, slabs, doors, windows, stairs, roofs and rooms. It can read back room areas and quantities, and save IFC, DWG or a PDF drawing set.
+This plugin connects Claude to HyperSeven CAD, one app for drawings, 3D modelling and BIM on macOS and Windows, with a command line for Linux. Claude can then build and edit a real building model: walls, slabs, doors, windows, stairs, roofs and rooms. It can read back room areas and quantities, and save IFC, DWG or a PDF drawing set.
 
 ## What you need
 
@@ -15,7 +15,7 @@ This plugin connects Claude to HyperSeven CAD, an architecture CAD and BIM app f
 
 ## What it runs
 
-`scripts/launch.mjs` looks for the app in its usual install folder and starts the MCP server that is built into the app. The script downloads nothing and sends nothing. If the app is missing, it says where to get it. The app itself, from version 1.8.3, sends one short message a day per AI tool to say that it was used, without documents, file names or prompts. An empty file `.hyperseven/no-count` in your home folder or `HYPERSEVEN_NO_COUNT=1` turns that off.
+`scripts/launch.mjs` looks for the app in its usual install folder and starts the MCP server that is built into the app. The script downloads nothing and sends nothing. If the app is missing, it says where to get it. The app itself sends one short message a day per AI tool to say that it was used, without documents, file names or prompts. An empty file `.hyperseven/no-count` in your home folder or `HYPERSEVEN_NO_COUNT=1` turns that off. From version 2027.0.0 the app also reads a small settings file (hypersevenlabs.com/pro.json). The command line and the MCP server read it at most once a day. That request carries nothing about you or your files.
 
 The MCP server runs on your computer. It reads and writes the CAD files you ask Claude to work on. It needs no sign-in and no API key. When the CAD window is open, Claude works in that window. Its changes appear as purple proposals, and you accept or reject them.
 

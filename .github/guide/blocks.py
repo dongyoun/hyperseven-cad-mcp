@@ -23,6 +23,8 @@ for name, text in {
     'fix-1.sh': one('bash', 'convert received.ifc'),
     'fix-2.sh': one('bash', 'run fix.json'),
     'build.sh': one('bash', 'run house.json'),
+    'plate.json': one('json', 'geom.hole'),
+    'plate.sh': one('bash', 'run plate.json'),
     'ops.sh': one('bash', 'ops arch.railing'),
 }.items():
     (out / name).write_bytes(text.encode('utf-8'))
